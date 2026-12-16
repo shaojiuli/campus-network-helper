@@ -13,7 +13,7 @@ def main():
     project_dir=Path(__file__).resolve().parent
     source=project_dir
     jdk,tools,platform=(Path(getattr(args,k)).resolve() for k in ('jdk','tools','platform'))
-    build=Path(tempfile.gettempdir())/'campus-android-build-v16'
+    build=Path(tempfile.gettempdir())/'campus-android-build-v17'
     build.mkdir(parents=True,exist_ok=True)
     # Google's native Windows resource tools require an ASCII staging path.
     staged=build/'source'
@@ -45,7 +45,7 @@ def main():
     env['CAMPUS_KEY_PASSWORD']=secret
     if not key.exists():
         run(jdk/'bin/keytool.exe','-genkeypair','-keystore',key,'-storepass:env','CAMPUS_KEY_PASSWORD','-keypass:env','CAMPUS_KEY_PASSWORD','-alias','campus','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=Campus Helper Local Release, O=Personal Tool, C=CN')
-    apk=project_dir/'校园网助手1.15.apk'
+    apk=project_dir/'校园网助手1.16.apk'
     if apk.exists(): apk.unlink()
     signed=build/'signed.apk'
     run(jdk/'bin/java.exe','-jar',tools/'lib/apksigner.jar','sign','--ks',key,'--ks-key-alias','campus','--ks-pass','env:CAMPUS_KEY_PASSWORD','--key-pass','env:CAMPUS_KEY_PASSWORD','--v4-signing-enabled','false','--out',signed,aligned)

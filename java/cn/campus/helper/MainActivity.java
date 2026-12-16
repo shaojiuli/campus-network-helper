@@ -167,7 +167,7 @@ public final class MainActivity extends Activity {
         copyLp.rightMargin = Ui.dp(this, 8);
         logActions.addView(copyLogs, copyLp);
         copyLogs.setOnClickListener(v -> {
-            String diagnostic = "校园网助手1.15 / Android " + Build.VERSION.RELEASE + " / " + Build.MANUFACTURER + " " + Build.MODEL + "\n"
+            String diagnostic = "校园网助手1.16 / Android " + Build.VERSION.RELEASE + " / " + Build.MANUFACTURER + " " + Build.MODEL + "\n"
                 + Store.prefs(this).getString("wifi_status", "") + "\n"
                 + Store.prefs(this).getString("wifi_suggestions", "") + "\n"
                 + Store.prefs(this).getString("history", "");
@@ -182,7 +182,7 @@ public final class MainActivity extends Activity {
         logActions.addView(clearLogs, new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1f));
         clearLogs.setOnClickListener(v -> { Store.prefs(this).edit().putString("history", "").apply(); refresh(); });
 
-        TextView foot = Ui.text(this, "校园网助手 v1.15 · 适配 10.10.102.50 校园网", 12, Ui.textMuted(this));
+        TextView foot = Ui.text(this, "校园网助手 v1.16 · 适配 10.10.102.50 校园网", 12, Ui.textMuted(this));
         foot.setGravity(Gravity.CENTER);
         outer.addView(foot);
 

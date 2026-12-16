@@ -82,7 +82,16 @@ public final class SettingsActivity extends Activity {
 
         TextView title = Ui.text(this, "设置", 20, Ui.textPrimary(this));
         title.setTypeface(null, Typeface.BOLD);
-        header.addView(title);
+        header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        TextView star=Ui.text(this,"☆ 给个 Star",13,Ui.secondaryText(this));
+        star.setBackground(Ui.shape(this,Ui.secondaryBg(this),8));
+        star.setPadding(Ui.dp(this,10),Ui.dp(this,7),Ui.dp(this,10),Ui.dp(this,7));
+        star.setOnClickListener(v->{
+            android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("项目地址","https://github.com/shaojiuli/campus-network-helper"));
+            Toast.makeText(this,"项目地址已复制到粘贴板",Toast.LENGTH_SHORT).show();
+        });
+        header.addView(star);
         LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(-1, -2);
         headerLp.bottomMargin = Ui.dp(this, 12);
         outer.addView(header, headerLp);
