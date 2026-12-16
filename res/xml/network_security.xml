@@ -1,0 +1,4 @@
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">10.10.102.50</domain><domain includeSubdomains="false">uss.tust.edu.cn</domain></domain-config>
+</network-security-config>

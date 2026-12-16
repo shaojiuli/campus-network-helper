@@ -1,0 +1,5 @@
+*.apk
+*.jks
+*.keystore
+signing.json
+__pycache__/

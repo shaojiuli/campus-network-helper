@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),src=require('node:fs').readFileSync(0,'utf8');
+const location=new URL('http://uss.tust.edu.cn/login/');
+const form={action:location.origin+'/login/verify;jsessionid=test',querySelector:()=>({value:'1234'})};
+const code={classList:{contains:()=>true},display:'none'};
+const inspect=()=>Function('document','getComputedStyle','location','return '+src)({querySelector:()=>form,getElementById:()=>code},x=>x,location);
+assert.equal(inspect(),'1234');
+code.display='block';assert.equal(inspect(),'manual');
+code.display='none';form.action='http://example.org/login/verify';assert.equal(inspect(),null);
+form.action=location.origin+'/login/logout';assert.equal(inspect(),null);
+console.log('Mock login page passed');
